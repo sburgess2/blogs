@@ -1,0 +1,25 @@
+---
+title: "Untitled"
+author: "Sara Burgess"
+date: "2026-10-10"
+format: html
+editor: visual
+execute:
+  warning: false
+  message: false
+---
+
+Earlier this year I presented to the AMR forum (a virtual webinar held by the ministry of primary industries every 2 months in NZ). My topic - AMR visualisations best practices / how to visualise AMR data more effectively. I have turned part of this presentation into a blog. For this blog i have turned the second half of my presentation into a blog, where I'll run through how to to avoid common mistakes in data visualisation and how to make your next AMR visualisation one that will be easier for your understand and to make your message clear. AMR is a global issue and one that everyone can play a part in addresing. I believe effective data visualisation can play a key role in addressing this issue whether it's for education, surveillance or to support decision making. To use data visuals effectively they need to be clear, easy for your audience to understand so that they can be used to deliver a clear message. In 2021 [Keizer et al](https://www.frontiersin.org/journals/microbiology/articles/10.3389/fmicb.2021.743939/full) published a paper titled "The Visual Dictionary of Antimicrobial Stewardship, Infection Control, and Institutional Surveillance Data". It highlighted some of the key mistakes made by researchers when publishing AMR/AMU data. Some of the data viz mistakes people made were dual y axes, inconsistent colour schemes, incorrect graph choice, hidden data points and what the authors call "chart junk". For the remainder of this blog I"m going to use an example of one graph and how this graph could be redesigned to make it more effective for either publication or a presentation. I'll be mainly focussing on getting rid of the "chart junk", in other words decluttering and selecting colours. I don't like to pick on a particular group of people / person for the way they have designed a graph. However, this graph is a great example of mistakes that many researchers make. 
+
+My three top things/messages to think about when presenting data clearly are:
+- Using colour effectively
+- Decluttering
+- Reducing eyemovement
+
+As I highlight how these can be improved in the following graph I'll also discuss why these are important. 
+
+The example I'll be using is from [Golli et al 2024](https://www.mdpi.com/1424-8247/17/4/407). Figure adapted from Author et al. (2024), Pharmaceuticals 17(4):407, CC BY 4.0. Data redrawn by [you].
+
+The first step in my makeover is to reduce the clutter. This involves removing any unneccersary ... that can distract the audience. Removing borders, the grey background (that is the default for gpplot2 if you're using R), gridlines, excess labels. For this graph I'll remove the labels that give the values (if you're presenting a graph in a publication instead of presenting the values in a supplementary table or online repository), and the gridlines.  
+
+To see the R code for generating this graph and each makeover see ...
