@@ -18,8 +18,140 @@ My three top things/messages to think about when presenting data clearly are:
 
 As I highlight how these can be improved in the following graph I'll also discuss why these are important. 
 
-The example I'll be using is from [Golli et al 2024](https://www.mdpi.com/1424-8247/17/4/407). Figure adapted from Author et al. (2024), Pharmaceuticals 17(4):407, CC BY 4.0. Data redrawn by [you].
+The example I'll be using is from [Golli et al 2024](https://www.mdpi.com/1424-8247/17/4/407), where I've recreated Figure 2a. Figure adapted from Author et al. (2024), Pharmaceuticals 17(4):407, CC BY 4.0. Data redrawn by [you].
+
+
+First load the libraries.
+```{r}
+library(tidyverse)
+library(ggtext)
+library(systemfonts)
+```
+
+Next read in the data
+```{r}
+amr_data <- read_csv(
+  "2026/2026-12-13-amr-visuals/data/amr_mdr_pdr_pre_post_covid.csv"
+)
+```
+
+ I like to layout my code in a similar way to Nicola. In the code snippet below you will find 
+
+```{r}
+###################
+##Data wrangling ##
+###################
+
+stack_data <- amr_data |>
+  mutate(
+    period = factor(period, levels = c("Pre-COVID-19", "Post-COVID-19")),
+    species = factor(species, levels = unique(species)),
+    category = factor(category, levels = c("MDR", "PDR", "NON-MDR/PDR"))
+  ) |>
+  arrange(period, species, category) |>
+  group_by(period, species) |>
+  mutate(
+    ymax = cumsum(percentage),
+    ymin = ymax - percentage,
+    ycenter = (ymin + ymax) / 2,
+    is_zero = percentage == 0
+  ) |>
+  ungroup() |>
+  mutate(
+    label = as.character(round(percentage, 2)),
+    label_colour = if_else(percentage < 6, "grey20", "white"),
+    x_num = as.numeric(species),
+    label_x = if_else(is_zero, x_num + 0.45, x_num)
+  )
+
+###################
+## Load fonts    ##
+###################
+require_font("Lato")
+font <- "Lato"
+
+####################
+## Define colours ##
+####################
+
+title_col <- "#131313"
+
+bg_col <- "white"
+text_col <- "#3b3b3b"
+
+label_col <- "#636363"
+brand_color <- "#55692f"
+highlight_colour <- "#2596be"
+grey_colour <- "grey75"
+grey_text_colour <- "grey25"
+label_grey <- "grey45"
+
+stack_colours <- c(
+  "MDR" = "#4472C4",
+  "PDR" = "#FFC000",
+  "NON-MDR/PDR" = "#C00000"
+)
+
+###################
+## Plot          ##
+###################
+
+p <- ggplot(stack_data, aes(x = species, y = percentage, fill = category)) +
+  geom_col(
+    position = position_stack(reverse = TRUE),
+    width = 0.65,
+    color = "white",
+    linewidth = 0.3
+  ) +
+  geom_text(
+    aes(x = label_x, y = ycenter, label = label, color = label_colour),
+    angle = 90,
+    family = font,
+    size = 2.6,
+    show.legend = FALSE
+  ) +
+  facet_wrap(~period, nrow = 1, strip.position = "bottom") +
+  scale_fill_manual(values = stack_colours, name = NULL) +
+  scale_color_identity() +
+  scale_y_continuous(
+    labels = scales::label_percent(scale = 1),
+    breaks = seq(0, 100, 10),
+    expand = expansion(mult = c(0, 0.02))
+  ) +
+  labs(x = NULL, y = "%") +
+  theme_minimal(base_family = font, base_size = 10) +
+  theme(
+    legend.position = "top",
+    legend.justification = "right",
+    legend.title = element_blank(),
+    legend.key.size = unit(0.8, "lines"),
+    legend.text = element_text(size = 8, color = text_col),
+    axis.text.x = element_text(
+      angle = 90,
+      hjust = 1,
+      vjust = 0.5,
+      color = text_col
+    ),
+    axis.text.y = element_text(color = text_col),
+    axis.title.y = element_text(angle = 0, vjust = 1.05, color = text_col),
+    strip.placement = "outside",
+    strip.background = element_blank(),
+    strip.text = element_text(face = "bold", color = text_col),
+    panel.grid.minor = element_blank(),
+    panel.grid.major.x = element_blank(),
+    panel.grid.major.y = element_line(color = "grey55", linewidth = 0.3),
+    panel.spacing = unit(2, "pt"),
+    panel.background = element_rect(fill = bg_col, color = bg_col),
+    plot.background = element_rect(fill = bg_col, color = bg_col)
+  )
+p
+```
+
+### Reducing clutter
 
 The first step in my makeover is to reduce the clutter. This involves removing any unneccersary ... that can distract the audience. Removing borders, the grey background (that is the default for gpplot2 if you're using R), gridlines, excess labels. For this graph I'll remove the labels that give the values (if you're presenting a graph in a publication instead of presenting the values in a supplementary table or online repository), and the gridlines.  
 
-To see the R code for generating this graph and each makeover see ...
+First of all I removed the "Other" group from the dataframe as this group was not defined in the original publication.
+
+```{r}
+```
